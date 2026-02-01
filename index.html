@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Disha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 32px;
+  max-width: 650px;
+  width: 92%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  display: none;
+}
+
+.slide-container {
+  margin: 35px 0;
+}
+
+.slide-container img {
+  width: 100%;
+  border-radius: 16px;
+  display: none;
+}
+
+.caption {
+  text-align: center;
+  font-size: 15px;
+  margin-top: 10px;
+  color: #555;
+  display: none;
+}
+
+.question {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 35px;
+  display: none;
+}
+
+.buttons {
+  text-align: center;
+  margin-top: 22px;
+  display: none;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 17px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+button:hover { transform: scale(1.1); }
+
+#yes { background: #e85d75; color: white; }
+#no { background: #e0e0e0; }
+
+.heart {
+  position: fixed;
+  font-size: 22px;
+  animation: float 2.5s linear forwards;
+}
+
+@keyframes float {
+  from { opacity:1; transform: translateY(0) scale(1); }
+  to { opacity:0; transform: translateY(-180px) scale(1.6); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- OPENING (MOST SPECIAL) -->
+<p id="p1">
+Dekh… normally mai ye sab nahi karta.  
+But <b>tu Disha hai</b> — aur mere liye tu genuinely special hai.  
+I love you a lot.  
+(Evil eye ka option hota to yahin laga deta 🧿)
+</p>
+
+<p id="p2">
+I love each and everything about you — matlab <b>SAB KUCHH</b>.  
+Especially meri favourite line:  
+<b>“KUCHH BATANA THA BHUL GAYIIII”</b>.
+</p>
+
+<p id="p3">
+Aur teri <b>AANKHEINNNN</b>…  
+Unke baare mein likhne baith gaya na,  
+toh honestly ye website handle hi nahi kar paayegi.  
+The way my eyes capture your beauty is just… beyond words.
+</p>
+
+<p id="p4">
+Just love you yaar.  
+<b>TOUCHWOOODDDDD.</b>
+</p>
+
+<!-- SLIDESHOW -->
+<div class="slide-container">
+  <img src="img1.jpg" id="s1">
+  <div class="caption" id="c1">MERI FAV PIC</div>
+
+  <img src="img2.jpg" id="s2">
+  <div class="caption" id="c2">SUNDAR KAHI KI</div>
+
+  <img src="img3.jpg" id="s3">
+  <div class="caption" id="c3">HAYEEE (EVIL EYE)</div>
+</div>
+
+<!-- CLOSING (SOFT END) -->
+<p id="p5">
+Ye sab zyada dramatic ya filmy nahi hai.  
+Bas ek chhoti si shuruat hai… madam ji.
+</p>
+
+<div class="question" id="q">Will you be my Valentine?</div>
+
+<div class="buttons" id="b">
+  <button id="yes">YES</button>
+  <button id="no" onclick="alert('🙂')">NO</button>
+</div>
+
+</div>
+
+<script>
+let ps = ['p1','p2','p3','p4','p5'];
+let d = 0;
+ps.forEach(id=>{
+  setTimeout(()=>document.getElementById(id).style.display='block', d);
+  d += 2300;
+});
+
+let slides = ['s1','s2','s3'];
+let caps = ['c1','c2','c3'];
+let i = 0;
+
+function show(){
+  slides.forEach((s,j)=>{
+    document.getElementById(s).style.display='none';
+    document.getElementById(caps[j]).style.display='none';
+  });
+  document.getElementById(slides[i]).style.display='block';
+  document.getElementById(caps[i]).style.display='block';
+  i = (i+1)%slides.length;
+}
+
+setTimeout(()=>{
+  show();
+  setInterval(show,3000);
+}, d);
+
+setTimeout(()=>{
+  q.style.display='block';
+  b.style.display='block';
+}, d+2000);
+
+yes.onclick = ()=>{
+  for(let k=0;k<12;k++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.innerText='❤️';
+    h.style.left=Math.random()*90+'%';
+    h.style.bottom='10%';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2500);
+  }
+  alert('❤️ LOVE YOU DISHA ❤️');
+};
+</script>
+
+</body>
+</html>
